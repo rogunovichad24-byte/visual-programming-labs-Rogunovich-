@@ -1,0 +1,68 @@
+[
+    {
+        "id": "32e02bfd1212b9ac",
+        "type": "inject",
+        "z": "1585e9cc9c19df32",
+        "name": "inject",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "lab2/Rogunovich/basic",
+        "payload": "7",
+        "payloadType": "num",
+        "x": 90,
+        "y": 460,
+        "wires": [
+            [
+                "bbf04fe30ab11e19"
+            ]
+        ]
+    },
+    {
+        "id": "bbf04fe30ab11e19",
+        "type": "function",
+        "z": "1585e9cc9c19df32",
+        "name": "function ",
+        "func": "// Function node для задания 2.2\n// Используем: let, const, if/else, for, массив, объект\n\nconst student = \"Rogunovich\";\nconst group = \"ИТ-24\";\n\nlet grades = [5, 4, 5, 3, 5, 4];\nlet sum = 0;\n\n// Цикл for для подсчёта суммы оценок\nfor (let i = 0; i < grades.length; i++) {\n    sum += grades[i];\n}\n\nlet average = sum / grades.length;\n\n// if/else для определения уровня\nlet level;\nif (average >= 4.5) {\n    level = \"отличник\";\n} else if (average >= 3.5) {\n    level = \"хорошист\";\n} else {\n    level = \"троечник\";\n}\n\n// Создаём объект с результатами\nlet result = {\n    student: student,\n    group: group,\n    grades: grades,\n    average: average,\n    level: level\n};\n\n// Возвращаем объект с полем payload (требование задания)\nmsg.payload = result;\nmsg.topic = \"lab2/Rogunovich/function\";\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 240,
+        "y": 460,
+        "wires": [
+            [
+                "c48ce293c2d38d5f"
+            ]
+        ]
+    },
+    {
+        "id": "c48ce293c2d38d5f",
+        "type": "debug",
+        "z": "1585e9cc9c19df32",
+        "name": "debug ",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 390,
+        "y": 460,
+        "wires": []
+    }
+]

@@ -26,7 +26,16 @@ docker run -it -p 1880:1880 -v C:\node-red-data:/data --name mynodered nodered/n
 - **Скриншот:**
 
   ![01-inject-debug](../screenshots/01-inject-debug.png)
-- [ ] 2.2. Function node
+- [x] 2.2. Function node
+Собран поток inject → function → debug.
+- inject передаёт число (тип number).
+- function node содержит JS-код с использованием let, const, if/else, цикла for, массива и объекта.
+- Код вычисляет средний балл студента Rogunovich и определяет уровень (отличник/хорошист/троечник).
+- Возвращает объект с полем payload.
+- Файл: flows/flow-02-function.json
+- Скриншот:
+
+  ![02-function](../screenshots/02-function.png)
 - [ ] 2.3. Switch node
 - [ ] 2.4. Change / Set node
 - [ ] 2.5. Template node
