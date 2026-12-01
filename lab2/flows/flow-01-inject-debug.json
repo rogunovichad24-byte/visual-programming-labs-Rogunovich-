@@ -1,0 +1,48 @@
+[
+    {
+        "id": "bf21d1c9edfcd861",
+        "type": "inject",
+        "z": "1569f498ffd0b6fd",
+        "name": "inject ",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "5",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "lab2/Rogunovich/basic",
+        "payload": "Rogunovich ",
+        "payloadType": "str",
+        "x": 90,
+        "y": 420,
+        "wires": [
+            [
+                "1229243c9399420e"
+            ]
+        ]
+    },
+    {
+        "id": "1229243c9399420e",
+        "type": "debug",
+        "z": "1569f498ffd0b6fd",
+        "name": "debug ",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "complete msg object",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 290,
+        "y": 420,
+        "wires": []
+    }
+]
