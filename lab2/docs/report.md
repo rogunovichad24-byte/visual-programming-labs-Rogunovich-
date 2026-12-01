@@ -1,4 +1,8 @@
-# Отчёт по лабораторной работе №2
+# Отчёт по лабораторной работе №2: Node-RED
+
+## Студент
+- ФИО: Rogunovich
+- Группа: [укажи свою группу]
 
 ## Способ установки
 Docker Desktop, образ nodered/node-red:latest
@@ -15,4 +19,16 @@ docker run -it -p 1880:1880 -v C:\node-red-data:/data --name mynodered nodered/n
 - [ ] 1. Установка и запуск Node-RED
 - [ ] 2.1. Inject → Debug
 - [ ] 2.2. Function node
-...
+- [ ] 2.3. Switch node
+- [ ] 2.4. Change / Set node
+- [ ] 2.5. Template node
+- [ ] 2.6. HTTP Request node
+- [ ] 2.7. MQTT
+- [ ] 2.8. GET-эндпоинты
+- [ ] 2.9. Dashboard
+- [ ] 2.10. Telegram-бот
+- [ ] 2.11. Чтение/запись файла
+- [ ] 2.12. Контекст
+
+## Выводы
+[Напишешь в конце работы]
