@@ -97,8 +97,25 @@ docker run -it -p 5678:5678 -v C:\\n8n-data:/home/node/.n8n -v C:\\n8n-data:/dat
 
   ![07-schedule](../screenshots/07-schedule.png)
 
-\- \[ ] 3. Redis: создание и удаление ключа
+\- \[x] 3. Redis: создание и удаление ключа
+Запущен Redis через Docker (образ redis:7, порт 6379).
+Созданы credentials в n8n (Host: host.docker.internal, Port: 6379).
 
+### Workflow 1: Создание и чтение
+- Manual Trigger → Redis (Set) → Redis (Get)
+- Ключ: Rogunovich, значение: "Привет из n8n, я Rogunovich"
+- Файл: flows/flow-09-redis.json
+- Скриншот:
+
+  ![08-redis-set-get](../screenshots/08-redis-set-get.png)
+
+### Workflow 2: Удаление и проверка
+- Manual Trigger → Redis (Delete) → Redis (Exists)
+- Ключ: Rogunovich, результат Exists: 0 (ключ удалён)
+- Файл: flows/flow-10-redis.json
+- Скриншот:
+
+  ![09-redis-delete-exists](../screenshots/09-redis-delete-exists.png)
 
 
 \## Выводы
