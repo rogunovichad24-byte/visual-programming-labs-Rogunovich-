@@ -87,7 +87,15 @@ docker run -it -p 5678:5678 -v C:\\n8n-data:/home/node/.n8n -v C:\\n8n-data:/dat
 
   ![06-http](../screenshots/06-http.png)
 
-\- \[ ] 2.6. Schedule Trigger
+\- \[x] 2.6. Schedule Trigger
+## 2.6. Schedule Trigger
+Собран workflow Schedule Trigger → Code.
+- Schedule Trigger: интервал Minutes, каждые 1 минуту (для демонстрации).
+- Code: возвращает текущее время в ISO-формате, timestamp и читаемом виде.
+- Файл: flows/flow-06-schedule.json
+- Скриншот:
+
+  ![07-schedule](../screenshots/07-schedule.png)
 
 \- \[ ] 3. Redis: создание и удаление ключа
 

@@ -1,0 +1,64 @@
+{
+  "name": "My workflow 4",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "minutes",
+              "minutesInterval": 1
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        0,
+        0
+      ],
+      "id": "d6ee19b4-71ee-4dda-8f50-b2df4f26816f",
+      "name": "Schedule Trigger"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Code node для задания 2.6\n// Возвращаем текущее время\n\nconst now = new Date();\n\nreturn [{\n    json: {\n        payload: {\n            student: \"Rogunovich\",\n            currentTime: now.toISOString(),\n            timestamp: now.getTime(),\n            readable: now.toLocaleString(\"ru-RU\")\n        }\n    }\n}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        224,
+        0
+      ],
+      "id": "767dfc1c-76bb-4e82-b458-bdef5304b48e",
+      "name": "Code in JavaScript"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Schedule Trigger": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "eee615e6-1891-4d69-85e7-64aa9264d6f9",
+  "meta": {
+    "instanceId": "5fb7913736e9daa3aadb8fd310f0c3a7d84fbdc15c5c82204ee6ed6e47c161e0"
+  },
+  "nodeGroups": [],
+  "id": "8htp75kdPvCjyOZu",
+  "tags": []
+}
