@@ -1,0 +1,156 @@
+{
+  "name": "lab4-03-if",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -272,
+        16
+      ],
+      "id": "5fdbd308-3bdb-4d1b-a59b-69cd5bbdfa8b",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Code node для задания 2.3\n// Та же логика, что в 2.2, но возвращает объект с полем payload для IF ноды\n\nconst student = \"Rogunovich\";\nconst group = \"УИР-241\";\n\nlet grades = [5, 4, 5, 3, 5, 4];\nlet sum = 0;\n\nfor (let i = 0; i < grades.length; i++) {\n    sum += grades[i];\n}\n\nlet average = sum / grades.length;\n\nlet level;\nif (average >= 4.5) {\n    level = \"отличник\";\n} else if (average >= 3.5) {\n    level = \"хорошист\";\n} else {\n    level = \"троечник\";\n}\n\n// Возвращаем объект с полем payload (требование задания)\n// IF нода будет ветвиться по average\nreturn [{\n    json: {\n        payload: {\n            student: student,\n            group: group,\n            average: average,\n            level: level\n        }\n    }\n}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -48,
+        16
+      ],
+      "id": "be2bd7a6-a29c-4fc9-8e4b-efa5db312c7b",
+      "name": "Code in JavaScript"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "007a08b4-f36b-499b-923f-f2bbed0a7918",
+              "leftValue": "={{ $json.payload.average }}",
+              "rightValue": 4.5,
+              "operator": {
+                "type": "number",
+                "operation": "gte"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        176,
+        16
+      ],
+      "id": "bae640fe-2266-4675-899d-d9360b7f1c67",
+      "name": "If"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        400,
+        -80
+      ],
+      "id": "02c72fb2-7ef4-4e76-8579-d257431f301a",
+      "name": "No Operation, do nothing"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        400,
+        112
+      ],
+      "id": "5747967d-2642-45f8-9cc8-1f5ec4d1d3b1",
+      "name": "No Operation, do nothing1"
+    }
+  ],
+  "pinData": {
+    "Code in JavaScript": [
+      {
+        "json": {
+          "payload": {
+            "student": "Rogunovich",
+            "group": "УИР-241",
+            "average": 4.333333333333333,
+            "level": "хорошист"
+          }
+        },
+        "pairedItem": {
+          "item": 0
+        }
+      }
+    ]
+  },
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "No Operation, do nothing",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "No Operation, do nothing1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "b1ada61c-1355-471a-a609-991d51ad5c2a",
+  "meta": {
+    "instanceId": "5fb7913736e9daa3aadb8fd310f0c3a7d84fbdc15c5c82204ee6ed6e47c161e0"
+  },
+  "nodeGroups": [],
+  "id": "Q2mOnvvbE4qSIjpO",
+  "tags": []
+}

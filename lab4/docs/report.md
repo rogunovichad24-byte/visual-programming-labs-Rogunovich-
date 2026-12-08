@@ -56,7 +56,16 @@ docker run -it -p 5678:5678 -v C:\\n8n-data:/home/node/.n8n -v C:\\n8n-data:/dat
 
   ![03-code](../screenshots/03-code.png)
   
-\- \[ ] 2.3. IF node
+\- \[x] 2.3. IF node
+## 2.3. IF node
+Собран workflow Manual Trigger → Code → IF → (true) NoOp / (false) NoOp.
+- Code: вычисляет средний балл (4.33) и уровень ("хорошист").
+- IF: ветвление по payload.average >= 4.5.
+- Так как 4.33 < 4.5, срабатывает false ветка.
+- Файл: flows/flow-03-if.json
+- Скриншот:
+
+  ![04-if](../screenshots/04-if.png)
 
 \- \[ ] 2.4. Set node
 
