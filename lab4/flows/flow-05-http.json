@@ -1,0 +1,80 @@
+{
+  "name": "My workflow 3",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -272,
+        -16
+      ],
+      "id": "37cf8528-201b-4dbd-b407-8a2bb2feedd6",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "url": "=https://api.chucknorris.io/jokes/random",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        -48,
+        -16
+      ],
+      "id": "cd6a243c-198d-452b-8bee-6a9df868c521",
+      "name": "HTTP Request"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Code node для задания 2.5\n// Показываем результат HTTP-запроса\n\nconst inputData = $input.first().json;\n\nreturn [{\n    json: {\n        message: \"HTTP Response received\",\n        joke: inputData.value,\n        category: inputData.categories || \"general\",\n        url: inputData.url\n    }\n}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        176,
+        -16
+      ],
+      "id": "60a611da-7559-4cfe-8932-3bd02abf1f9b",
+      "name": "Code in JavaScript"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "c9a38523-eaa8-4ed3-b68a-7a17fee4cd12",
+  "meta": {
+    "instanceId": "5fb7913736e9daa3aadb8fd310f0c3a7d84fbdc15c5c82204ee6ed6e47c161e0"
+  },
+  "nodeGroups": [],
+  "id": "7ynj6KGGs3AA7ZNg",
+  "tags": []
+}

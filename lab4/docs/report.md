@@ -77,7 +77,15 @@ docker run -it -p 5678:5678 -v C:\\n8n-data:/home/node/.n8n -v C:\\n8n-data:/dat
 
   ![05-set](../screenshots/05-set.png)
 
-\- \[ ] 2.5. HTTP Request node
+\- \[x] 2.5. HTTP Request node
+## 2.5. HTTP Request node
+Собран workflow Manual Trigger → HTTP Request → Code.
+- HTTP Request: метод GET, URL = https://api.chucknorris.io/jokes/random.
+- Code: показывает результат запроса (шутка, категория, URL).
+- Файл: flows/flow-05-http.json
+- Скриншот:
+
+  ![06-http](../screenshots/06-http.png)
 
 \- \[ ] 2.6. Schedule Trigger
 
