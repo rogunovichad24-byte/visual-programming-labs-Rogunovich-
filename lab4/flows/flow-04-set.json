@@ -1,0 +1,101 @@
+{
+  "name": "My workflow 2",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -256,
+        0
+      ],
+      "id": "8cbbd945-9eaa-4b5d-89da-528afe0aec42",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "aa8faf68-688e-4a85-9939-0398e2c65726",
+              "name": "payload",
+              "value": "Rogunovich",
+              "type": "string"
+            },
+            {
+              "id": "df4ec0ff-56c7-469b-bfc0-443ce7c8751a",
+              "name": "topic",
+              "value": "lab4/Rogunovich/set",
+              "type": "string"
+            },
+            {
+              "id": "ec913671-daa5-4cd9-b64b-f98d976a37ee",
+              "name": "timestamp",
+              "value": "=  {{ $now.toISO() }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        -32,
+        0
+      ],
+      "id": "72a9c8dd-e6f1-4232-b9ad-315d609ce2fb",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Code node для задания 2.4\n// Показываем \"complete msg object\" — все поля сообщения\n\nconst inputData = $input.first().json;\n\nreturn [{\n    json: {\n        _complete_msg: inputData,\n        payload: inputData.payload,\n        topic: inputData.topic,\n        timestamp: inputData.timestamp\n    }\n}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        192,
+        0
+      ],
+      "id": "cf5f392b-741b-4f81-be21-f75f1c711248",
+      "name": "Code in JavaScript"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "39390e9e-5a68-426e-850f-bb744c68fc83",
+  "meta": {
+    "instanceId": "5fb7913736e9daa3aadb8fd310f0c3a7d84fbdc15c5c82204ee6ed6e47c161e0"
+  },
+  "nodeGroups": [],
+  "id": "iRYXDurQJlvQihCg",
+  "tags": []
+}

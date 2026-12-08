@@ -67,7 +67,15 @@ docker run -it -p 5678:5678 -v C:\\n8n-data:/home/node/.n8n -v C:\\n8n-data:/dat
 
   ![04-if](../screenshots/04-if.png)
 
-\- \[ ] 2.4. Set node
+\- \[x] 2.4. Set node
+## 2.4. Set node (изменение полей)
+Собран workflow Manual Trigger → Set → Code.
+- Set (Edit Fields): задаёт payload = "Rogunovich", topic = "lab4/Rogunovich/set", timestamp = текущее время (через выражение {{ $now.toISO() }}).
+- Code: выводит "complete msg object" — все поля сообщения целиком.
+- Файл: flows/flow-04-set.json
+- Скриншот:
+
+  ![05-set](../screenshots/05-set.png)
 
 \- \[ ] 2.5. HTTP Request node
 
