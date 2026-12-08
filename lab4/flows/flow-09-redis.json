@@ -1,0 +1,96 @@
+{
+  "name": "My workflow 5",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -288,
+        -16
+      ],
+      "id": "2376c893-a1d4-4650-ae38-d4c01295f9eb",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "operation": "set",
+        "key": "Rogunovich",
+        "value": "Привет из n8n, я Rogunovich"
+      },
+      "type": "n8n-nodes-base.redis",
+      "typeVersion": 1,
+      "position": [
+        -64,
+        -16
+      ],
+      "id": "a98c142d-5eda-43aa-8716-e19dd2d97695",
+      "name": "Redis",
+      "credentials": {
+        "redis": {
+          "id": "S96AxhFnNcHVFnEr",
+          "name": "Rogunovich Redis"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "get",
+        "key": "Rogunovich",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.redis",
+      "typeVersion": 1,
+      "position": [
+        144,
+        -16
+      ],
+      "id": "433170d5-b325-48e7-bba3-549b2d39a077",
+      "name": "Redis1",
+      "credentials": {
+        "redis": {
+          "id": "S96AxhFnNcHVFnEr",
+          "name": "Rogunovich Redis"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Redis",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Redis": {
+      "main": [
+        [
+          {
+            "node": "Redis1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "c79b9fba-e598-4a3c-9d75-0c602b59f639",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "5fb7913736e9daa3aadb8fd310f0c3a7d84fbdc15c5c82204ee6ed6e47c161e0"
+  },
+  "nodeGroups": [],
+  "id": "Yu9m7udRJP9tviv5",
+  "tags": []
+}

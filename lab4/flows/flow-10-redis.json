@@ -1,0 +1,95 @@
+{
+  "name": "My workflow 6",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -272,
+        0
+      ],
+      "id": "87225e65-d182-4f14-923a-bfdeebec5c87",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "operation": "delete",
+        "key": "Rogunovich"
+      },
+      "type": "n8n-nodes-base.redis",
+      "typeVersion": 1,
+      "position": [
+        -48,
+        0
+      ],
+      "id": "9cec190d-6c31-44e5-adcb-47b783d8e23b",
+      "name": "Redis",
+      "credentials": {
+        "redis": {
+          "id": "S96AxhFnNcHVFnEr",
+          "name": "Rogunovich Redis"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "get",
+        "key": "Rogunovich",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.redis",
+      "typeVersion": 1,
+      "position": [
+        176,
+        0
+      ],
+      "id": "8cacce7d-aaf0-4459-a87d-525345d85593",
+      "name": "Redis1",
+      "credentials": {
+        "redis": {
+          "id": "S96AxhFnNcHVFnEr",
+          "name": "Rogunovich Redis"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Redis",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Redis": {
+      "main": [
+        [
+          {
+            "node": "Redis1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "0b78d6df-ee90-426b-b291-e0e14d062ce1",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "5fb7913736e9daa3aadb8fd310f0c3a7d84fbdc15c5c82204ee6ed6e47c161e0"
+  },
+  "nodeGroups": [],
+  "id": "dDiz1n729LyGdeW2",
+  "tags": []
+}
