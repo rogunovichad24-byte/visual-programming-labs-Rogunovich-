@@ -4,9 +4,9 @@
 
 \## Студент
 
-\- ФИО: Rogunovich
+\- ФИО: Рогунович Анастасия Дмитриевна
 
-\- Группа: \[укажи свою группу]
+\- Группа: СДП-УИР-241
 
 
 
@@ -20,9 +20,7 @@ Docker Desktop, образ n8nio/n8n
 
 \- n8n: 3.5.4
 
-\- Node.js: (укажи, если найдёшь в логах или About)
-
-\- ОС: Windows (WSL2)
+\- ОС: Windows 11
 
 
 
@@ -34,9 +32,18 @@ docker run -it -p 5678:5678 -v C:\\n8n-data:/home/node/.n8n -v C:\\n8n-data:/dat
 
 \## Выполненные задания
 
-\- \[ ] 1. Установка и запуск n8n
+\- \[x] 1. Установка и запуск n8n
 
-\- \[ ] 2.1. Manual Trigger → Set → Code
+\- \[x] 2.1. Manual Trigger → Set → Code
+## 2.1. Manual Trigger → Set → Code
+Собран workflow Manual Trigger → Set → Code.
+- Manual Trigger (When clicking 'Execute workflow'): запускает workflow вручную.
+- Set (Edit Fields): задаёт payload = "Rogunovich", topic = "lab4/Rogunovich/basic".
+- Code (JavaScript): получает данные из Set, выводит в консоль, возвращает объект с полями message, payload, topic.
+- Файл: flows/flow-01-manual-set.json
+- Скриншот:
+
+  ![02-manual-set-code](../screenshots/02-manual-set-code.png)
 
 \- \[ ] 2.2. Code node
 

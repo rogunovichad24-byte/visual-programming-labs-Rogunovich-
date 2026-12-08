@@ -1,0 +1,108 @@
+{
+  "name": "My workflow",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -352,
+        -16
+      ],
+      "id": "22fbafc0-6a2e-4e47-9f74-31a84bc2be8a",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "61bf2edd-4214-44d5-943b-4c21aae45b17",
+              "name": "payload",
+              "value": "Rogunovich",
+              "type": "string"
+            },
+            {
+              "id": "11b1e795-3829-4585-95e3-c6513bdc9890",
+              "name": "topic",
+              "value": "lab4/Rogunovich/basic",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        -176,
+        -16
+      ],
+      "id": "b77d6b9a-a5d3-49d8-ac9b-3bc11f4c253d",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Получаем данные из предыдущей ноды (Set)\nconst inputData = $input.first().json;\n\n// Выводим в консоль\nconsole.log(\"Payload:\", inputData.payload);\nconsole.log(\"Topic:\", inputData.topic);\n\n// Возвращаем результат\nreturn [{\n  json: {\n    message: \"Data received from Set node\",\n    payload: inputData.payload,\n    topic: inputData.topic\n  }\n}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        32,
+        -16
+      ],
+      "id": "23c827a5-7f2e-465c-b7eb-10dd945bd1c3",
+      "name": "Code in JavaScript"
+    }
+  ],
+  "pinData": {
+    "Code in JavaScript": [
+      {
+        "json": {
+          "message": "Data received from Set node",
+          "payload": "Rogunovich",
+          "topic": "lab4/Rogunovich/basic"
+        },
+        "pairedItem": {
+          "item": 0
+        }
+      }
+    ]
+  },
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "20ae8cfb-25e4-4b4c-8243-fcdec15e37e3",
+  "meta": {
+    "instanceId": "5fb7913736e9daa3aadb8fd310f0c3a7d84fbdc15c5c82204ee6ed6e47c161e0"
+  },
+  "nodeGroups": [],
+  "id": "QsTPVn8UDLnokrVd",
+  "tags": []
+}
