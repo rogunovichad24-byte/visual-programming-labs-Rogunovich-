@@ -45,8 +45,17 @@ docker run -it -p 5678:5678 -v C:\\n8n-data:/home/node/.n8n -v C:\\n8n-data:/dat
 
   ![02-manual-set-code](../screenshots/02-manual-set-code.png)
 
-\- \[ ] 2.2. Code node
+\- \[x] 2.2. Code node
+## 2.2. Code node
+Собран workflow Manual Trigger → Code → NoOp.
+- Manual Trigger: запускает workflow вручную.
+- Code (JavaScript): использует let, const, if/else, цикл for, массив и объект. Вычисляет средний балл студента Rogunovich и определяет уровень (отличник/хорошист/троечник). Возвращает объект с полем payload.
+- NoOp: пустая нода, пропускает данные дальше.
+- Файл: flows/flow-02-code.json
+- Скриншот:
 
+  ![03-code](../screenshots/03-code.png)
+  
 \- \[ ] 2.3. IF node
 
 \- \[ ] 2.4. Set node

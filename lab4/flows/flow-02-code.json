@@ -1,0 +1,77 @@
+{
+  "name": "lab4-02-code",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -240,
+        0
+      ],
+      "id": "53bc501d-fc8d-4a33-8f2d-75b11fed90d9",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Code node для задания 2.2\n// Используем: let, const, if/else, for, массив, объект\n\nconst student = \"Rogunovich\";\nconst group = \"УИР-241\";\n\nlet grades = [5, 4, 5, 3, 5, 4];\nlet sum = 0;\n\n// Цикл for для подсчёта суммы оценок\nfor (let i = 0; i < grades.length; i++) {\n    sum += grades[i];\n}\n\nlet average = sum / grades.length;\n\n// if/else для определения уровня\nlet level;\nif (average >= 4.5) {\n    level = \"отличник\";\n} else if (average >= 3.5) {\n    level = \"хорошист\";\n} else {\n    level = \"троечник\";\n}\n\n// Создаём объект с результатами\nlet result = {\n    student: student,\n    group: group,\n    grades: grades,\n    average: average,\n    level: level\n};\n\n// Возвращаем объект с полем payload (требование задания)\nreturn [{\n    json: {\n        payload: result\n    }\n}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -16,
+        0
+      ],
+      "id": "69fdb9b9-560a-415d-9bf5-15379dd98c27",
+      "name": "Code in JavaScript"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        208,
+        0
+      ],
+      "id": "a0c512df-aef7-4b13-b6b7-ac2165a138f2",
+      "name": "No Operation, do nothing"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript": {
+      "main": [
+        [
+          {
+            "node": "No Operation, do nothing",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "ed344041-103e-468c-823a-536c0adfd220",
+  "meta": {
+    "instanceId": "5fb7913736e9daa3aadb8fd310f0c3a7d84fbdc15c5c82204ee6ed6e47c161e0"
+  },
+  "nodeGroups": [],
+  "id": "TJ0RCmeQbx8WVx3t",
+  "tags": []
+}
