@@ -1,0 +1,150 @@
+[
+  {
+    "id": "ad241008",
+    "type": "tab",
+    "label": "08 · HTTP API · Rogunovich 241",
+    "disabled": false,
+    "info": "Рогунович Анастасия Дмитриевна"
+  },
+  {
+    "id": "ad2410080001",
+    "z": "ad241008",
+    "type": "http in",
+    "name": "GET /api/text",
+    "x": 140,
+    "y": 80,
+    "wires": [
+      [
+        "ad2410080002"
+      ]
+    ],
+    "method": "get",
+    "url": "/api/text",
+    "upload": false,
+    "swaggerDoc": ""
+  },
+  {
+    "id": "ad2410080002",
+    "z": "ad241008",
+    "type": "function",
+    "name": "Текст",
+    "x": 400,
+    "y": 80,
+    "wires": [
+      [
+        "ad2410080003"
+      ]
+    ],
+    "func": "msg.headers={\"Content-Type\":\"text/plain; charset=utf-8\"}; msg.payload=\"Nastya Rogunovich 241\";\nreturn msg;",
+    "outputs": 1,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": []
+  },
+  {
+    "id": "ad2410080003",
+    "z": "ad241008",
+    "type": "http response",
+    "name": "Ответ",
+    "x": 660,
+    "y": 80,
+    "wires": [],
+    "statusCode": "",
+    "headers": {}
+  },
+  {
+    "id": "ad2410080004",
+    "z": "ad241008",
+    "type": "http in",
+    "name": "GET /api/info",
+    "x": 140,
+    "y": 190,
+    "wires": [
+      [
+        "ad2410080005"
+      ]
+    ],
+    "method": "get",
+    "url": "/api/info",
+    "upload": false,
+    "swaggerDoc": ""
+  },
+  {
+    "id": "ad2410080005",
+    "z": "ad241008",
+    "type": "function",
+    "name": "Профиль",
+    "x": 400,
+    "y": 190,
+    "wires": [
+      [
+        "ad2410080006"
+      ]
+    ],
+    "func": "msg.payload={student:\"Rogunovich\",group:241};\nreturn msg;",
+    "outputs": 1,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": []
+  },
+  {
+    "id": "ad2410080006",
+    "z": "ad241008",
+    "type": "http response",
+    "name": "Ответ",
+    "x": 660,
+    "y": 190,
+    "wires": [],
+    "statusCode": "",
+    "headers": {}
+  },
+  {
+    "id": "ad2410080007",
+    "z": "ad241008",
+    "type": "http in",
+    "name": "GET /api/items",
+    "x": 140,
+    "y": 300,
+    "wires": [
+      [
+        "ad2410080008"
+      ]
+    ],
+    "method": "get",
+    "url": "/api/items",
+    "upload": false,
+    "swaggerDoc": ""
+  },
+  {
+    "id": "ad2410080008",
+    "z": "ad241008",
+    "type": "function",
+    "name": "Поиск по id",
+    "x": 400,
+    "y": 300,
+    "wires": [
+      [
+        "ad2410080009"
+      ]
+    ],
+    "func": "const id=msg.req.query.id;\nconst items=[\"Камера\",\"Штатив\",\"Объектив\"];\nif(typeof id!==\"string\" || !/^[1-9][0-9]*$/.test(id)){\n msg.statusCode=400; msg.payload={error:\"Invalid id\"};\n} else if(+id>items.length){\n msg.statusCode=404; msg.payload={error:\"Not found\"};\n} else msg.payload={id:+id,name:items[id-1]};\nreturn msg;",
+    "outputs": 1,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": []
+  },
+  {
+    "id": "ad2410080009",
+    "z": "ad241008",
+    "type": "http response",
+    "name": "Ответ",
+    "x": 660,
+    "y": 300,
+    "wires": [],
+    "statusCode": "",
+    "headers": {}
+  }
+]

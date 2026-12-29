@@ -1,0 +1,71 @@
+[
+  {
+    "id": "ad241006",
+    "type": "tab",
+    "label": "06 · Внешний запрос · Rogunovich 241",
+    "disabled": false,
+    "info": "Рогунович Анастасия Дмитриевна"
+  },
+  {
+    "id": "ad2410060001",
+    "z": "ad241006",
+    "type": "inject",
+    "name": "Отправить",
+    "x": 120,
+    "y": 100,
+    "wires": [
+      [
+        "ad2410060002"
+      ]
+    ],
+    "props": [
+      {
+        "p": "payload"
+      },
+      {
+        "p": "topic",
+        "vt": "str"
+      }
+    ],
+    "topic": "lab2/Rogunovich/06-http-request",
+    "payload": "Rogunovich 241",
+    "payloadType": "str",
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1
+  },
+  {
+    "id": "ad2410060002",
+    "z": "ad241006",
+    "type": "http request",
+    "name": "GET · Node-RED",
+    "x": 350,
+    "y": 100,
+    "wires": [
+      [
+        "ad2410060003"
+      ]
+    ],
+    "method": "GET",
+    "ret": "obj",
+    "url": "https://registry.npmjs.org/node-red/latest",
+    "paytoqs": "ignore",
+    "headers": []
+  },
+  {
+    "id": "ad2410060003",
+    "z": "ad241006",
+    "type": "debug",
+    "name": "Результат",
+    "x": 620,
+    "y": 100,
+    "wires": [],
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "true",
+    "targetType": "full"
+  }
+]

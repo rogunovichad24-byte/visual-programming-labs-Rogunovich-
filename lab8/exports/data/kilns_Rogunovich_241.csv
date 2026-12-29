@@ -1,0 +1,11 @@
+﻿id,name,liters,enabled
+1,K-101,40,True
+2,K-102,50,True
+3,K-103,60,True
+4,K-104,70,True
+5,K-105,80,True
+6,K-106,90,True
+7,K-107,100,True
+8,K-108,110,True
+9,K-109,120,True
+10,K-110,130,False

@@ -1,0 +1,72 @@
+[
+  {
+    "id": "ad241012",
+    "type": "tab",
+    "label": "12 · Счётчик · Rogunovich 241",
+    "disabled": false,
+    "info": "Рогунович Анастасия Дмитриевна"
+  },
+  {
+    "id": "ad2410120001",
+    "z": "ad241012",
+    "type": "inject",
+    "name": "Отправить",
+    "x": 120,
+    "y": 100,
+    "wires": [
+      [
+        "ad2410120002"
+      ]
+    ],
+    "props": [
+      {
+        "p": "payload"
+      },
+      {
+        "p": "topic",
+        "vt": "str"
+      }
+    ],
+    "topic": "lab2/Rogunovich/12-context",
+    "payload": "Rogunovich 241",
+    "payloadType": "str",
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1
+  },
+  {
+    "id": "ad2410120002",
+    "z": "ad241012",
+    "type": "function",
+    "name": "Счётчик flow",
+    "x": 350,
+    "y": 100,
+    "wires": [
+      [
+        "ad2410120003"
+      ]
+    ],
+    "func": "const n=(flow.get(\"count\")||0)+1; flow.set(\"count\",n); msg.payload=n; return msg;",
+    "outputs": 1,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": []
+  },
+  {
+    "id": "ad2410120003",
+    "z": "ad241012",
+    "type": "debug",
+    "name": "Результат",
+    "x": 620,
+    "y": 100,
+    "wires": [],
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "true",
+    "targetType": "full"
+  }
+]

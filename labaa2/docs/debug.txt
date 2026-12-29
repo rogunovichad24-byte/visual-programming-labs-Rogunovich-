@@ -1,0 +1,104 @@
+29 Dec 20:51:43 - [info] [debug:Результат] 
+{
+  _msgid: '429f14907bd4b7a0',
+  payload: 27,
+  topic: 'lab2/Rogunovich/02-function',
+  stats: { count: 3, total: 27 }
+}
+
+29 Dec 20:51:43 - [info] [debug:От 20] 
+{
+  _msgid: '498c06fa45863371',
+  payload: 27,
+  topic: 'lab2/Rogunovich/03-switch',
+  stats: { count: 3, total: 27 }
+}
+
+29 Dec 20:51:43 - [info] [debug:Результат] 
+{
+  _msgid: '1f1190c2fb67d20f',
+  payload: 'Rogunovich 241',
+  topic: 'lab2/Rogunovich/241/change',
+  timestamp: 1798566703982
+}
+
+29 Dec 20:51:43 - [info] [debug:Результат] 
+{
+  _msgid: 'ed242e38018619d8',
+  payload: 'Привет, Nastya Rogunovich! Группа 241.',
+  topic: 'lab2/Rogunovich/05-template'
+}
+
+29 Dec 20:51:44 - [info] [debug:Результат] 
+{
+  _msgid: 'dfc4dccf05df7163',
+  payload: 1,
+  topic: 'lab2/Rogunovich/12-context'
+}
+
+29 Dec 20:51:44 - [info] [debug:Результат] 
+{
+  _msgid: '71618dfb2b25f9ab',
+  payload: 2,
+  topic: 'lab2/Rogunovich/12-context'
+}
+
+29 Dec 20:51:44 - [info] [debug:Результат] 
+{
+  _msgid: 'ed1654767abaed68',
+  payload: 3,
+  topic: 'lab2/Rogunovich/12-context'
+}
+
+29 Dec 20:51:44 - [info] [debug:Меньше 20] 
+{
+  _msgid: 'a4b1d6fd71b659e8',
+  payload: 9,
+  topic: 'lab2/Rogunovich/03-switch',
+  stats: { count: 3, total: 9 }
+}
+
+29 Dec 20:51:44 - [info] [debug:Результат] 
+{
+  _msgid: '1973c7067d9be25d',
+  payload: '2026-12-29T17:50:28.533Z Rogunovich 241\r\n' +
+    '2026-12-29T17:50:42.841Z Rogunovich 241\r\n' +
+    '2026-12-29T17:50:57.363Z Rogunovich 241\r\n' +
+    '2026-12-29T17:51:41.377Z Rogunovich 241\r\n',
+  topic: 'lab2/Rogunovich/11-files',
+  filename: 'rogunovich-241.txt'
+}
+
+29 Dec 20:51:48 - [info] [debug:Результат] 
+{
+  payload: 'Rogunovich 241',
+  topic: 'lab2/Rogunovich/basic',
+  _msgid: '04a9a1e17b2d578b'
+}
+
+29 Dec 20:51:48 - [info] [debug:Результат] 
+{
+  topic: 'student/Rogunovich/lab2/temperature241',
+  payload: '18',
+  qos: 0,
+  retain: false,
+  _topic: 'student/Rogunovich/lab2/temperature241',
+  _msgid: '023f75af2f5f917c'
+}
+
+29 Dec 20:51:53 - [info] [debug:Результат] 
+{
+  payload: 'Rogunovich 241',
+  topic: 'lab2/Rogunovich/basic',
+  _msgid: 'c8078ebe37d090e5'
+}
+
+29 Dec 20:51:53 - [info] [debug:Результат] 
+{
+  topic: 'student/Rogunovich/lab2/temperature241',
+  payload: '23',
+  qos: 0,
+  retain: false,
+  _topic: 'student/Rogunovich/lab2/temperature241',
+  _msgid: '20ab3995505900dd'
+}

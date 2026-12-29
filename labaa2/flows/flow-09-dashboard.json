@@ -1,0 +1,130 @@
+[
+  {
+    "id": "ad241009",
+    "type": "tab",
+    "label": "09 · Температура · Rogunovich 241",
+    "disabled": false,
+    "info": "Рогунович Анастасия Дмитриевна"
+  },
+  {
+    "id": "ad2410090001",
+    "z": "ad241009",
+    "type": "inject",
+    "name": "Каждые 5 с",
+    "x": 120,
+    "y": 100,
+    "wires": [
+      [
+        "ad2410090002"
+      ]
+    ],
+    "props": [
+      {
+        "p": "payload"
+      },
+      {
+        "p": "topic",
+        "vt": "str"
+      }
+    ],
+    "topic": "lab2/Rogunovich/09-dashboard",
+    "payload": "0",
+    "payloadType": "num",
+    "repeat": "5",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1
+  },
+  {
+    "id": "ad2410090002",
+    "z": "ad241009",
+    "type": "function",
+    "name": "Датчик",
+    "x": 350,
+    "y": 100,
+    "wires": [
+      [
+        "ad2410090003",
+        "ad2410090004"
+      ]
+    ],
+    "func": "msg.payload=18+Math.floor(Math.random()*11);return msg;",
+    "outputs": 1,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": []
+  },
+  {
+    "id": "ad2410090003",
+    "z": "ad241009",
+    "type": "ui_gauge",
+    "name": "Температура",
+    "x": 620,
+    "y": 60,
+    "wires": [],
+    "group": "ad2410090005",
+    "order": 1,
+    "width": 6,
+    "height": 4,
+    "gtype": "gage",
+    "title": "Сейчас",
+    "label": "°C",
+    "format": "{{value}}",
+    "min": 0,
+    "max": 40,
+    "colors": [
+      "#247eb3",
+      "#32a474",
+      "#d65d36"
+    ],
+    "seg1": "18",
+    "seg2": "26"
+  },
+  {
+    "id": "ad2410090004",
+    "z": "ad241009",
+    "type": "ui_chart",
+    "name": "История",
+    "x": 620,
+    "y": 160,
+    "wires": [],
+    "group": "ad2410090005",
+    "order": 2,
+    "width": 6,
+    "height": 5,
+    "label": "Температура, °C",
+    "chartType": "line",
+    "legend": "false",
+    "xformat": "HH:mm:ss",
+    "interpolate": "linear",
+    "nodata": "Ожидание",
+    "dot": true,
+    "ymin": "15",
+    "ymax": "30",
+    "removeOlder": 1,
+    "removeOlderUnit": "3600",
+    "removeOlderPoints": "",
+    "colors": [
+      "#247eb3"
+    ],
+    "outputs": 1
+  },
+  {
+    "type": "ui_group",
+    "id": "ad2410090005",
+    "name": "Датчик 241",
+    "tab": "ad2410090006",
+    "order": 1,
+    "disp": true,
+    "width": 6,
+    "collapse": false
+  },
+  {
+    "type": "ui_tab",
+    "id": "ad2410090006",
+    "name": "Rogunovich 241",
+    "icon": "dashboard",
+    "order": 1
+  }
+]

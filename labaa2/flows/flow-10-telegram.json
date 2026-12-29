@@ -1,0 +1,71 @@
+[
+  {
+    "id": "ad241010",
+    "type": "tab",
+    "label": "10 · Telegram · Rogunovich 241",
+    "disabled": false,
+    "info": "Рогунович Анастасия Дмитриевна"
+  },
+  {
+    "id": "ad2410100001",
+    "z": "ad241010",
+    "type": "telegram receiver",
+    "name": "Входящие",
+    "x": 130,
+    "y": 90,
+    "wires": [
+      [
+        "ad2410100002"
+      ],
+      []
+    ],
+    "bot": "ad2410100004",
+    "saveDataDir": "",
+    "filterCommands": false,
+    "inputs": 0,
+    "outputs": 2
+  },
+  {
+    "id": "ad2410100002",
+    "z": "ad241010",
+    "type": "function",
+    "name": "Команды и эхо",
+    "x": 380,
+    "y": 90,
+    "wires": [
+      [
+        "ad2410100003"
+      ]
+    ],
+    "func": "const {chatId,content,type}=msg.payload;\nif(type!==\"message\" || typeof content!==\"string\")return null;\nlet answer=content;\nif(content===\"/start\")answer=\"Привет! Введи /info или отправь текст.\";\nelse if(content===\"/info\")answer=\"Рогунович Анастасия Дмитриевна, группа 241\";\nmsg.payload={chatId,type:\"message\",content:answer};\nreturn msg;",
+    "outputs": 1,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": []
+  },
+  {
+    "id": "ad2410100003",
+    "z": "ad241010",
+    "type": "telegram sender",
+    "name": "Ответ",
+    "x": 640,
+    "y": 90,
+    "wires": [],
+    "bot": "ad2410100004",
+    "haserroroutput": false,
+    "outputs": 1
+  },
+  {
+    "type": "telegram bot",
+    "id": "ad2410100004",
+    "botname": "tvl_lab2_rogunovich_bot",
+    "usernames": "",
+    "chatids": "",
+    "baseapiurl": "",
+    "updatemode": "polling",
+    "pollinterval": "300",
+    "usesocks": false,
+    "verboselogging": false
+  }
+]

@@ -1,0 +1,72 @@
+[
+  {
+    "id": "ad241005",
+    "type": "tab",
+    "label": "05 · Шаблон Mustache · Rogunovich 241",
+    "disabled": false,
+    "info": "Рогунович Анастасия Дмитриевна"
+  },
+  {
+    "id": "ad2410050001",
+    "z": "ad241005",
+    "type": "inject",
+    "name": "Отправить",
+    "x": 120,
+    "y": 100,
+    "wires": [
+      [
+        "ad2410050002"
+      ]
+    ],
+    "props": [
+      {
+        "p": "payload"
+      },
+      {
+        "p": "topic",
+        "vt": "str"
+      }
+    ],
+    "topic": "lab2/Rogunovich/05-template",
+    "payload": "{\"name\":\"Nastya Rogunovich\",\"group\":241}",
+    "payloadType": "json",
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1
+  },
+  {
+    "id": "ad2410050002",
+    "z": "ad241005",
+    "type": "template",
+    "name": "Приветствие",
+    "x": 360,
+    "y": 100,
+    "wires": [
+      [
+        "ad2410050003"
+      ]
+    ],
+    "field": "payload",
+    "fieldType": "msg",
+    "format": "text",
+    "syntax": "mustache",
+    "template": "Привет, {{payload.name}}! Группа {{payload.group}}.",
+    "output": "str"
+  },
+  {
+    "id": "ad2410050003",
+    "z": "ad241005",
+    "type": "debug",
+    "name": "Результат",
+    "x": 620,
+    "y": 100,
+    "wires": [],
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "true",
+    "targetType": "full"
+  }
+]

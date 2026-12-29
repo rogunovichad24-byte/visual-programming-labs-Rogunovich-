@@ -1,0 +1,72 @@
+[
+  {
+    "id": "ad241002",
+    "type": "tab",
+    "label": "02 · Сумма без отрицательных · Rogunovich 241",
+    "disabled": false,
+    "info": "Рогунович Анастасия Дмитриевна"
+  },
+  {
+    "id": "ad2410020001",
+    "z": "ad241002",
+    "type": "inject",
+    "name": "Отправить",
+    "x": 120,
+    "y": 100,
+    "wires": [
+      [
+        "ad2410020002"
+      ]
+    ],
+    "props": [
+      {
+        "p": "payload"
+      },
+      {
+        "p": "topic",
+        "vt": "str"
+      }
+    ],
+    "topic": "lab2/Rogunovich/02-function",
+    "payload": "[12,-3,15]",
+    "payloadType": "json",
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1
+  },
+  {
+    "id": "ad2410020002",
+    "z": "ad241002",
+    "type": "function",
+    "name": "Суммировать",
+    "x": 350,
+    "y": 100,
+    "wires": [
+      [
+        "ad2410020003"
+      ]
+    ],
+    "func": "const values = msg.payload;\nlet total = 0;\nfor (const value of values) {\n    if (value >= 0) total += value;\n    else total += 0;\n}\nmsg.stats = {count: values.length, total};\nmsg.payload = total;\nreturn msg;",
+    "outputs": 1,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": []
+  },
+  {
+    "id": "ad2410020003",
+    "z": "ad241002",
+    "type": "debug",
+    "name": "Результат",
+    "x": 620,
+    "y": 100,
+    "wires": [],
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "true",
+    "targetType": "full"
+  }
+]

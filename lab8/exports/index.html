@@ -1,0 +1,225 @@
+<!doctype html><meta charset=utf-8><title>Rogunovich 241</title>
+<style>body{margin:5% auto;width:90%;max-width:1180px;color:#213239;background:#f7f7f3;font:16px Segoe UI}header{color:#246758;letter-spacing:2px;font-weight:600}h1{font: bold 44px Georgia;margin:20px 0 8px}nav{margin:30px 0 20px}button,a{cursor:pointer;border:none;background:#e6ebe7;color:#244b42;padding:11px 20px;font:600 16px Segoe UI;border-radius:8px;margin-right:6px}button:hover,.on{background:#185749;color:white}table{width:100%;border-collapse:collapse;background:white}td,th{padding:10px 16px;text-align:left;border-bottom:1px solid #e1e6e3}th{background:#dae6df}section{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}article{background:#e8ebe6;padding:18px;border-radius:10px}p{padding:16px;background:white;border-radius:8px;line-height:1.55}small{color:#44655c}code{color:#98401d}b{color:#185749}</style>
+<header>ROGUNOVICH &nbsp; / &nbsp; 241 &nbsp; · &nbsp; ЛОКАЛЬНАЯ ВЕРСИЯ № 8</header><h1>Обжиг керамики</h1>Рогунович Анастасия Дмитриевна · группа 241<nav></nav><main></main><script>const db={
+  "batches": [
+    {
+      "id": 1,
+      "name": "Чашки",
+      "kiln_id": 1,
+      "clay_id": 10,
+      "weight": 1.2,
+      "status": "done",
+      "created_at": 1796101200000
+    },
+    {
+      "id": 2,
+      "name": "Пиалы",
+      "kiln_id": 2,
+      "clay_id": 9,
+      "weight": 1.65,
+      "status": "planned",
+      "created_at": 1796187600000
+    },
+    {
+      "id": 3,
+      "name": "Тарелки",
+      "kiln_id": 3,
+      "clay_id": 8,
+      "weight": 2.1,
+      "status": "active",
+      "created_at": 1796274000000
+    },
+    {
+      "id": 4,
+      "name": "Блюдца",
+      "kiln_id": 4,
+      "clay_id": 7,
+      "weight": 2.55,
+      "status": "done",
+      "created_at": 1796360400000
+    },
+    {
+      "id": 5,
+      "name": "Вазы",
+      "kiln_id": 5,
+      "clay_id": 6,
+      "weight": 3.0,
+      "status": "planned",
+      "created_at": 1796446800000
+    },
+    {
+      "id": 6,
+      "name": "Подсвечники",
+      "kiln_id": 6,
+      "clay_id": 5,
+      "weight": 3.45,
+      "status": "active",
+      "created_at": 1796533200000
+    },
+    {
+      "id": 7,
+      "name": "Кашпо",
+      "kiln_id": 7,
+      "clay_id": 4,
+      "weight": 3.9,
+      "status": "done",
+      "created_at": 1796619600000
+    },
+    {
+      "id": 8,
+      "name": "Кружки",
+      "kiln_id": 8,
+      "clay_id": 3,
+      "weight": 4.35,
+      "status": "planned",
+      "created_at": 1796706000000
+    },
+    {
+      "id": 9,
+      "name": "Подставки",
+      "kiln_id": 9,
+      "clay_id": 2,
+      "weight": 4.8,
+      "status": "active",
+      "created_at": 1796792400000
+    },
+    {
+      "id": 10,
+      "name": "Кувшины",
+      "kiln_id": 10,
+      "clay_id": 1,
+      "weight": 5.25,
+      "status": "done",
+      "created_at": 1796878800000
+    }
+  ],
+  "kilns": [
+    {
+      "id": 1,
+      "name": "K-101",
+      "liters": 40,
+      "enabled": true
+    },
+    {
+      "id": 2,
+      "name": "K-102",
+      "liters": 50,
+      "enabled": true
+    },
+    {
+      "id": 3,
+      "name": "K-103",
+      "liters": 60,
+      "enabled": true
+    },
+    {
+      "id": 4,
+      "name": "K-104",
+      "liters": 70,
+      "enabled": true
+    },
+    {
+      "id": 5,
+      "name": "K-105",
+      "liters": 80,
+      "enabled": true
+    },
+    {
+      "id": 6,
+      "name": "K-106",
+      "liters": 90,
+      "enabled": true
+    },
+    {
+      "id": 7,
+      "name": "K-107",
+      "liters": 100,
+      "enabled": true
+    },
+    {
+      "id": 8,
+      "name": "K-108",
+      "liters": 110,
+      "enabled": true
+    },
+    {
+      "id": 9,
+      "name": "K-109",
+      "liters": 120,
+      "enabled": true
+    },
+    {
+      "id": 10,
+      "name": "K-110",
+      "liters": 130,
+      "enabled": false
+    }
+  ],
+  "clays": [
+    {
+      "id": 1,
+      "name": "Шамот",
+      "price": 3.2
+    },
+    {
+      "id": 2,
+      "name": "Каолин",
+      "price": 3.55
+    },
+    {
+      "id": 3,
+      "name": "Терракота",
+      "price": 3.9
+    },
+    {
+      "id": 4,
+      "name": "Фарфор",
+      "price": 4.25
+    },
+    {
+      "id": 5,
+      "name": "Графит",
+      "price": 4.6
+    },
+    {
+      "id": 6,
+      "name": "Песок",
+      "price": 4.95
+    },
+    {
+      "id": 7,
+      "name": "Мел",
+      "price": 5.3
+    },
+    {
+      "id": 8,
+      "name": "Охра",
+      "price": 5.65
+    },
+    {
+      "id": 9,
+      "name": "Базальт",
+      "price": 6.0
+    },
+    {
+      "id": 10,
+      "name": "Крем",
+      "price": 6.35
+    }
+  ]
+},n=8,formula="if(prop(\"Снято\") == 0, 0, round(100 * prop(\"Выбрано\") / prop(\"Снято\")))"
+const keys=Object.keys(db),tabs=[...keys,n==7?'Доска':'API','Связи'],main=document.querySelector('main'),list=db[keys[0]]
+function show(i){
+ document.querySelector('nav').innerHTML=tabs.map((x,j)=>'<button class="'+(i==j?'on':'')+'" onclick="show('+j+')">'+x+'</button>').join('')
+ let s='<h2>'+tabs[i]+' · Rogunovich 241</h2>'
+ if(i<3){
+ let r=db[keys[i]].map(x=>({...x}))
+ if(n==7&&!i)r.forEach(x=>x['Отбор %']=x.Снято?Math.round(x.Выбрано*100/x.Снято):0)
+ if(n==8&&!i)r.forEach(x=>x.created_at=new Date(x.created_at).toISOString().slice(0,10))
+ s+='<table><tr>'+Object.keys(r[0]).map(x=>'<th>'+x+'</th>').join('')+'</tr>'+r.map(x=>'<tr>'+Object.values(x).map(y=>'<td>'+y+'</td>').join('')+'</tr>').join('')+'</table>'
+ }else if(i==3)s+=n==7?'<section>'+['План','Отбор','Готово'].map(t=>'<article><b>'+t+'</b>'+list.filter(x=>x.Статус==t).map(x=>'<p>'+x.Серия+'<br><small>'+x.Место+' · '+x.Дата+'</small></p>').join('')+'</article>').join('')+'</section>':['GET /batches?status=planned','GET /batches/{id}','POST /batches','PUT /batches/{id}','DELETE /batches/{id}'].map(x=>'<p><b>'+x.replace('/batches','/batches_Rogunovich_241')+'</b></p>').join('')+'<a href="http://127.0.0.1:8241/">Swagger UI</a>'
+ else s+=n==7?'<p>Прогулки.Место → Места.Место</p><p>Прогулки.Тема → Темы.Тема</p><p>Отбор % · Formula<br><code>'+formula+'</code></p><p>Кнопка «Новая прогулка» добавляет запись со статусом «План».</p>':'<p>batches.kiln_id → kilns.id</p><p>batches.clay_id → clays.id</p><p>Партия № 1 · Чашки → K-101 · Крем</p>'
+ main.innerHTML=s+(n==7&&[0,3,4].includes(i)?'<br><button class=on onclick="addWalk()">＋ Новая прогулка</button>':'')
+}
+function addWalk(){list.unshift({Серия:'Новая серия',Дата:new Date().toISOString().slice(0,10),Место:'—',Тема:'—',Статус:'План',Снято:0,Выбрано:0});show(0)}
+show(Number(location.hash.slice(1))||0)</script>

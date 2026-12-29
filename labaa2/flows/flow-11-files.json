@@ -1,0 +1,136 @@
+[
+  {
+    "id": "ad241011",
+    "type": "tab",
+    "label": "11 · Файловый журнал · Rogunovich 241",
+    "disabled": false,
+    "info": "Рогунович Анастасия Дмитриевна"
+  },
+  {
+    "id": "ad2410110001",
+    "z": "ad241011",
+    "type": "inject",
+    "name": "Отправить",
+    "x": 120,
+    "y": 100,
+    "wires": [
+      [
+        "ad2410110002"
+      ]
+    ],
+    "props": [
+      {
+        "p": "payload"
+      },
+      {
+        "p": "topic",
+        "vt": "str"
+      }
+    ],
+    "topic": "lab2/Rogunovich/11-files",
+    "payload": "Rogunovich 241",
+    "payloadType": "str",
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1
+  },
+  {
+    "id": "ad2410110002",
+    "z": "ad241011",
+    "type": "function",
+    "name": "Добавить дату",
+    "x": 350,
+    "y": 100,
+    "wires": [
+      [
+        "ad2410110003"
+      ]
+    ],
+    "func": "msg.payload=new Date().toISOString()+\" \"+msg.payload;return msg;",
+    "outputs": 1,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": []
+  },
+  {
+    "id": "ad2410110003",
+    "z": "ad241011",
+    "type": "file",
+    "name": "Записать",
+    "x": 620,
+    "y": 100,
+    "wires": [],
+    "filename": "rogunovich-241.txt",
+    "filenameType": "str",
+    "encoding": "utf8",
+    "appendNewline": true,
+    "createDir": false,
+    "overwriteFile": "false"
+  },
+  {
+    "id": "ad2410110004",
+    "z": "ad241011",
+    "type": "inject",
+    "name": "Прочитать",
+    "x": 120,
+    "y": 230,
+    "wires": [
+      [
+        "ad2410110005"
+      ]
+    ],
+    "props": [
+      {
+        "p": "payload"
+      },
+      {
+        "p": "topic",
+        "vt": "str"
+      }
+    ],
+    "topic": "lab2/Rogunovich/11-files",
+    "payload": "",
+    "payloadType": "str",
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1
+  },
+  {
+    "id": "ad2410110005",
+    "z": "ad241011",
+    "type": "file in",
+    "name": "Чтение",
+    "x": 350,
+    "y": 230,
+    "wires": [
+      [
+        "ad2410110006"
+      ]
+    ],
+    "filename": "rogunovich-241.txt",
+    "filenameType": "str",
+    "encoding": "utf8",
+    "format": "utf8",
+    "chunk": false,
+    "sendError": true,
+    "allProps": false
+  },
+  {
+    "id": "ad2410110006",
+    "z": "ad241011",
+    "type": "debug",
+    "name": "Результат",
+    "x": 620,
+    "y": 230,
+    "wires": [],
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "true",
+    "targetType": "full"
+  }
+]

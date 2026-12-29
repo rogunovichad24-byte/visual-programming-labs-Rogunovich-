@@ -1,0 +1,246 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "lab8-Rogunovich-241-api",
+    "version": "1.0",
+    "description": "Учёт партий керамики • Rogunovich • группа 241"
+  },
+  "paths": {
+    "/batches_Rogunovich_241": {
+      "get": {
+        "summary": "Список партий с фильтром",
+        "tags": [
+          "Партии"
+        ],
+        "responses": {
+          "200": {
+            "description": "JSON со статусом и данными"
+          },
+          "400": {
+            "description": "Ошибка ввода"
+          }
+        },
+        "parameters": [
+          {
+            "in": "query",
+            "name": "status",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "planned",
+                "active",
+                "done"
+              ]
+            }
+          }
+        ]
+      },
+      "post": {
+        "summary": "Создать партию",
+        "tags": [
+          "Партии"
+        ],
+        "responses": {
+          "200": {
+            "description": "JSON со статусом и данными"
+          },
+          "400": {
+            "description": "Ошибка ввода"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "kiln_id": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 10
+                  },
+                  "clay_id": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 10
+                  },
+                  "weight": {
+                    "type": "number",
+                    "minimum": 0,
+                    "exclusiveMinimum": true
+                  },
+                  "status": {
+                    "type": "string",
+                    "enum": [
+                      "planned",
+                      "active",
+                      "done"
+                    ]
+                  }
+                },
+                "required": [
+                  "name",
+                  "kiln_id",
+                  "clay_id",
+                  "weight",
+                  "status"
+                ],
+                "example": {
+                  "name": "Блюдо",
+                  "kiln_id": 2,
+                  "clay_id": 1,
+                  "weight": 2.4,
+                  "status": "planned"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/batches_Rogunovich_241/{id}": {
+      "get": {
+        "summary": "Найти партию",
+        "tags": [
+          "Партии"
+        ],
+        "responses": {
+          "200": {
+            "description": "JSON со статусом и данными"
+          },
+          "400": {
+            "description": "Ошибка ввода"
+          },
+          "404": {
+            "description": "Партия не найдена"
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 1
+            }
+          }
+        ]
+      },
+      "put": {
+        "summary": "Заменить данные партии",
+        "tags": [
+          "Партии"
+        ],
+        "responses": {
+          "200": {
+            "description": "JSON со статусом и данными"
+          },
+          "400": {
+            "description": "Ошибка ввода"
+          },
+          "404": {
+            "description": "Партия не найдена"
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 1
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "kiln_id": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 10
+                  },
+                  "clay_id": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 10
+                  },
+                  "weight": {
+                    "type": "number",
+                    "minimum": 0,
+                    "exclusiveMinimum": true
+                  },
+                  "status": {
+                    "type": "string",
+                    "enum": [
+                      "planned",
+                      "active",
+                      "done"
+                    ]
+                  }
+                },
+                "required": [
+                  "name",
+                  "kiln_id",
+                  "clay_id",
+                  "weight",
+                  "status"
+                ],
+                "example": {
+                  "name": "Блюдо",
+                  "kiln_id": 2,
+                  "clay_id": 1,
+                  "weight": 2.4,
+                  "status": "planned"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "summary": "Удалить партию",
+        "tags": [
+          "Партии"
+        ],
+        "responses": {
+          "200": {
+            "description": "JSON со статусом и данными"
+          },
+          "400": {
+            "description": "Ошибка ввода"
+          },
+          "404": {
+            "description": "Партия не найдена"
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 1
+            }
+          }
+        ]
+      }
+    }
+  }
+}
