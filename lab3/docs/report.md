@@ -1,7 +1,7 @@
 # Отчёт по лабораторной работе №3 (Bubble)
 
 Выполнила: Рогунович Анастасия
-Группа: УИР-24
+Группа: ИТ-24
 Тема приложения: Трекер привычек
 Ссылка на dev-версию: https://bubble.io/page?id=my-app-261115-68906&tab=Preview&name=index
 
@@ -47,9 +47,13 @@
 
 Создала новый стиль `button-primary` для кнопок: фон задан через переменную `primary-color`, добавлены белый цвет текста, скругление углов и отступы. Применила стиль к кнопкам «Новая привычка» и «Добавить привычку».
 
+![04-style](../screenshots/04-style.png)
+
 ### 3.4. Готовый компонент
 
 Открыла Drag & Drop UI Components (COMPONENTS), выбрала готовый компонент и перетащила его на страницу, настроив под свою тему.
+
+![05-component](../screenshots/05-component.png)
 
 ## 4. Data и Workflows (CRUD)
 
@@ -57,9 +61,19 @@
 
 Сгенерировала через AI название и поля новой сущности. Перешла в Data, создала новый Data Type, добавила минимум 3 поля разных типов. Добавила 2–3 записи вручную через App Data.
 
+![06-data-type](../screenshots/06-data-type.png)
+
+![07-data-records](../screenshots/07-data-records.png)
+
 ### 4.2. CRUD Workflows
 
 Реализовала полный CRUD (create-read-update-delete) для созданной сущности. Каждое действие — отдельный workflow. Проверила в Preview.
+
+![08-workflow-create](../screenshots/08-workflow-create.png)
+
+![09-workflow-read](../screenshots/09-workflow-read.png)
+
+![10-workflow-delete](../screenshots/10-workflow-delete.png)
 
 ## 5. AI-промпты (дословно)
 
