@@ -137,8 +137,7 @@ https://typebot.co/lead-generation-ql3ul26
 # 9. Публикация бота
 ![09-publish](../screenshots/09-publish.png)
 
-# 10. Работающий бот по ссылке
-![10-live-bot](../screenshots/10-live-bot.png)
+
 
 # Ограничения Free-тарифа TypeBot
 - Экспорт flow в JSON недоступен через UI (в меню Share есть только Unpublish / Duplicate / Delete). Поэтому вместо JSON-экспорта приложены подробные скриншоты всех блоков и их настроек.
